@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة عالم العلوم – الوحدة الثالثة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f8fb; --card:#ffffff; --text:#2c3e50; --muted:#5f7385;
+  --blue:#7fb7d9; --green:#9ed3b5; --lav:#c3b6e6; --peach:#f6cfae; --yellow:#f4e3a1;
+  --line:#dbe7ef; --accent:#4a8fb8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b2630; --card:#25333f; --text:#e8f0f6; --muted:#a9bccb; --line:#38495a; --accent:#8cc4e3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--bg:#1b2630; --card:#25333f; --text:#e8f0f6; --muted:#a9bccb; --line:#38495a; --accent:#8cc4e3; color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",Tahoma,Arial,sans-serif;font-size:var(--fs,19px);line-height:1.9}
+.wrap{max-width:860px;margin:auto;padding:18px}
+header{text-align:center;padding:18px 8px 6px}
+header h1{margin:0;font-size:1.8rem;font-weight:800}
+header p{margin:4px 0 0;color:var(--muted)}
+.badge{display:inline-block;background:var(--yellow);color:#4a4020;padding:2px 14px;border-radius:99px;font-size:.85rem;font-weight:600}
+.video{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;margin:16px 0}
+.video video{width:100%;border-radius:14px;background:#cfe3ef;aspect-ratio:16/9;display:block}
+.video small{display:block;text-align:center;color:var(--muted);margin-top:6px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+@media(min-width:640px){nav{grid-template-columns:repeat(4,1fr)}}
+nav button{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:20px;padding:16px 8px;cursor:pointer;color:#2c3e50;
+  box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .15s}
+nav button span{display:block;font-size:1.8rem;line-height:1.3}
+nav button:hover{transform:translateY(-2px)}
+nav button:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+nav button[aria-selected="true"]{outline:4px solid var(--accent);outline-offset:2px}
+.b1{background:var(--blue)}.b2{background:var(--green)}.b3{background:var(--peach)}.b4{background:var(--lav)}
+section{display:none;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
+section.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}nav button{transition:none}}
+h2{margin-top:0;font-size:1.4rem}
+.step{background:var(--bg);border-right:6px solid var(--blue);border-radius:12px;padding:10px 14px;margin:12px 0}
+.step:nth-child(3n+2){border-color:var(--green)}.step:nth-child(3n){border-color:var(--lav)}
+ul{padding-right:22px}
+.task{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 14px;margin:10px 0;cursor:pointer}
+.task input{width:26px;height:26px;accent-color:#4a8fb8}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.prog{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.act{background:var(--bg);border-radius:16px;padding:14px;margin:12px 0}
+.act button.opt{font:inherit;display:block;width:100%;text-align:right;margin:8px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.opt.ok{background:#d6efdf;border-color:#7cc59a;color:#1f4a31}
+.opt.no{background:#f9dcdc;border-color:#e39a9a;color:#5a2323}
+.msg{min-height:1.9em;font-weight:600}
+.tip{background:var(--yellow);color:#4a4020;border-radius:14px;padding:10px 14px;margin:14px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px 0}
+
+.empty{color:var(--muted);text-align:center;padding:14px}
+.item{background:var(--bg);border-radius:16px;padding:12px 16px;margin:12px 0;border-right:6px solid var(--blue)}
+.item h3{margin:0 0 4px;font-size:1.15rem}.item p{margin:4px 0;white-space:pre-wrap}
+.item img,.item video{max-width:100%;border-radius:12px;margin-top:8px;display:block}
+.item a.f{display:inline-block;margin-top:8px;background:var(--blue);color:#23394a;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:600}
+.teach{background:var(--yellow);color:#4a4020;border-radius:16px;padding:14px;margin:14px 0}
+.teach label{display:block;font-weight:600;margin-top:8px}
+.teach input,.teach select,.teach textarea{width:100%;font:inherit;padding:8px;border-radius:10px;border:2px solid #d9c97a;background:#fffdf2;color:#333}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 18px;margin-top:10px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.del{background:#d98a8a;padding:4px 12px;font-size:.85rem;margin:6px 0 0}
+.note{font-size:.9rem;color:var(--muted);text-align:center}
+.tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:.95rem}
+.tb button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:6px 12px;background:var(--green);color:#23394a;cursor:pointer}
+.tb button[aria-pressed="true"]{background:var(--lav)}
+.tb .tm{font-size:1.4rem;font-weight:800;min-width:3.6ch;text-align:center}
+#tmsg{width:100%;text-align:center;font-weight:600;min-height:1.6em}
+.chip{background:var(--yellow);color:#4a4020;border-radius:99px;padding:0 10px;font-size:.85rem;font-weight:600}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.sp{background:var(--lav);color:#2c2450;border:0;border-radius:99px;padding:2px 12px;font:inherit;font-size:.85rem;cursor:pointer;margin-inline-start:8px}
+:root{--k1:#2f7fb3;--k2:#2e9467;--k3:#d9782a;--k4:#7550c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#8cc9f0;--k2:#8fdcb2;--k3:#f6b985;--k4:#c9b6f5}}
+#content h2{color:var(--k1)}#acts h2{color:var(--k2)}#hw h2{color:var(--k3)}#adhd h2{color:var(--k4)}
+#content .item{border-color:var(--k1)}#acts .item{border-color:var(--k2)}#hw .item{border-color:var(--k3)}#adhd .item{border-color:var(--k4)}
+#content{border-top:8px solid var(--k1)}#acts{border-top:8px solid var(--k2)}#hw{border-top:8px solid var(--k3)}#adhd{border-top:8px solid var(--k4)}
+.b1{background:#8ec9ec}.b2{background:#8fd9b0}.b3{background:#f8c391}.b4{background:#c7b2f0}
+.tip.g{background:#d6efdf;color:#1f4a31}.tip.r{background:#fbe0cc;color:#5a3418}.tip.p{background:#e4dcf7;color:#2c2450}
+.tip ul{margin:4px 0}
+.mot{background:linear-gradient(90deg,#f6cfae,#c3b6e6);color:#2c2450;border-radius:18px;padding:12px 16px;margin:10px 0;text-align:center;font-weight:700}
+h3.sub{margin:18px 0 6px}
+
+[hidden]{display:none!important}
+:root{--k5:#c2477f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k5:#f2a0c4}}
+.b5{background:#f4b3cf}
+nav{grid-template-columns:repeat(3,1fr)}
+@media(min-width:640px){nav{grid-template-columns:repeat(5,1fr)}}
+nav button{font-size:.95rem;padding:12px 4px}
+#home{border-top:8px solid var(--k1)}#lessons{border-top:8px solid var(--k2)}#acts{border-top:8px solid var(--k3)}#quiz{border-top:8px solid var(--k4)}#ach{border-top:8px solid var(--k5)}
+#home h2{color:var(--k1)}#lessons h2{color:var(--k2)}#acts h2{color:var(--k3)}#quiz h2{color:var(--k4)}#ach h2{color:var(--k5)}
+#lessons .item{border-color:var(--k2)}#acts .item{border-color:var(--k3)}#quiz .item{border-color:var(--k4)}
+.hero{text-align:center}.mas{font-size:4rem;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.mas{animation:none}}
+.hero input{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);width:60%}
+.big{font-size:1.3rem;padding:14px 28px;background:var(--k2);display:block;margin:14px auto 0}
+.opt{font:inherit;display:block;width:100%;text-align:right;margin:8px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.col{display:flex;flex-direction:column;gap:8px}
+.col button,.pool button{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.col button.sel{outline:4px solid var(--accent)}
+.col button.ok{background:#d6efdf;border-color:#7cc59a;color:#1f4a31}
+.tray{min-height:3rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:8px;margin-bottom:10px}
+.pool{display:flex;gap:8px;flex-wrap:wrap}.pool button.used{opacity:.35}
+.chip.big{font-size:1.2rem;display:inline-block;margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:16px;padding:10px;text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--k5)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bd{background:var(--bg);border-radius:16px;padding:10px;text-align:center;font-size:.85rem}.bd span{display:block;font-size:2rem}.bd.off{opacity:.35;filter:grayscale(1)}
+.row{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border-radius:12px;padding:8px 12px;margin:6px 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:800;color:var(--k4)}
+.stepbig{font-size:1.15em;background:var(--bg);border-right:6px solid var(--k2);border-radius:14px;padding:14px;margin:12px 0;white-space:pre-wrap}
+.media{max-width:100%;border-radius:12px;margin:8px 0;display:block}
+h3.sub{margin:16px 0 6px}
+.b6{background:#a8d8d8}#dash{border-top:8px solid #3a9a9a}#dash h2{color:#2f8a8a}
+nav.t6{grid-template-columns:repeat(3,1fr)}
+@media(min-width:640px){nav.t6{grid-template-columns:repeat(6,1fr)}}
+.item details{margin-top:8px}
+#hw{border-top:8px solid #d98a2b}#hw h2{color:var(--k3)}#hw .item{border-color:var(--k3)}
+#tlist .row{background:#fffdf2;color:#333}#tlist b{display:block;margin-top:10px}
+
+/* ===== تصميم جذاب + شريط تنقل سفلي وجانبي ===== */
+:root{--k1:#1f7fd0;--k2:#17a673;--k3:#f08a1c;--k4:#7b4fd8;--k5:#e0408a}
+html{scroll-padding-top:120px}
+body{background:linear-gradient(160deg,#e3f2ff 0%,#f1e8ff 50%,#ffeadb 100%) fixed;padding-bottom:92px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(160deg,#16242f,#231d38,#2c2230) fixed}}
+.badge{background:linear-gradient(90deg,#ffd36e,#ff9ec4);color:#4a2a10;font-weight:800}
+header h1{font-size:1.9rem;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.hero{background:linear-gradient(135deg,#d3ecff,#ebdcff 60%,#ffe3cf);border-radius:22px;padding:20px 14px;color:#2c3e50}
+.hero input{color:#2c3e50;background:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(135deg,#27425a,#3a2f5a 60%,#52332f);color:#e8f0f6}:root:not([data-theme="light"]) .hero input{color:#e8f0f6;background:#1b2630}}
+.btn{background:linear-gradient(135deg,#2f86d6,#6aa8f0)}
+.big{background:linear-gradient(135deg,#17a673,#4cc9a0)!important}
+section{box-shadow:0 8px 24px rgba(60,60,120,.10)}
+section h2{font-size:1.5rem}
+.item{box-shadow:0 2px 8px rgba(60,60,120,.08)}
+nav.t6{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;gap:2px;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(40,40,100,.16)}
+nav.t6 button{flex:1;min-width:0;border-radius:16px;padding:6px 1px;font-size:.65rem;font-weight:800;box-shadow:none;background:transparent!important;color:var(--muted);line-height:1.25;outline:none}
+nav.t6 button span{font-size:1.45rem;display:block;line-height:1.25}
+nav.t6 button:hover{transform:none}
+nav.t6 button:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+nav.t6 button[aria-selected="true"]{color:#fff;outline:none}
+nav.t6 .b1[aria-selected="true"]{background:linear-gradient(135deg,#1f7fd0,#5bb0f0)!important}
+nav.t6 .b2[aria-selected="true"]{background:linear-gradient(135deg,#17a673,#4cc9a0)!important}
+nav.t6 .b3[aria-selected="true"]{background:linear-gradient(135deg,#7b4fd8,#a98cf0)!important}
+nav.t6 .b4[aria-selected="true"]{background:linear-gradient(135deg,#e0408a,#f58ab8)!important}
+nav.t6 .b6[aria-selected="true"]{background:linear-gradient(135deg,#f08a1c,#ffb257)!important}
+nav.t6 .b5[aria-selected="true"]{background:linear-gradient(135deg,#d8a300,#f5cf4a)!important;color:#3a2a00}
+@media(min-width:900px){
+  body{padding-bottom:20px;padding-right:118px}
+  nav.t6{top:0;bottom:0;left:auto;right:0;width:106px;flex-direction:column;justify-content:flex-start;gap:10px;padding:24px 8px;border-top:0;border-left:2px solid var(--line);box-shadow:-6px 0 20px rgba(40,40,100,.10)}
+  nav.t6 button{flex:none;padding:12px 4px;font-size:.85rem}
+  nav.t6 button span{font-size:1.9rem}
+}
+.b7{background:#ffc9c9}
+:root{--k6:#e5484d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k6:#ff9a9e}}
+#vids{border-top:8px solid var(--k6)}#vids h2{color:var(--k6)}#vids .item{border-color:var(--k6)}
+nav.t6 .b7[aria-selected="true"]{background:linear-gradient(135deg,#e5484d,#ff8a8f)!important}
+@media(max-width:430px){nav.t6 button{font-size:.58rem}nav.t6 button span{font-size:1.25rem}}
+#tm2,#tm3{display:none!important}.adhdcard{background:linear-gradient(135deg,#fff3c4,#ffd9e8);color:#4a2a10;border-radius:16px;padding:12px 14px;margin:10px auto;max-width:34em;font-size:1.05rem;border:2px solid #f2c94c}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">🧠 منصة لطلاب ADHD – العلوم – الصف الأول الإعدادي</span> <button class="sp" id="tm3">👩‍🏫 وضع المعلمة (إضافة المحتوى)</button>
+  <h1>🌿 منصة <span style="color:var(--k1)">عالم</span> <span style="color:var(--k2)">العلوم</span> – <span style="color:var(--k3)">الوحدة</span> <span style="color:var(--k4)">الثالثة</span></h1>
+</header>
+<div class="mot"><span id="mot"></span> <button class="sp" id="motb">💬 رسالة جديدة</button></div>
+<div class="tb" role="toolbar" aria-label="أدوات التركيز">
+  <span>⭐ <b id="pts">0</b> نقطة</span><span class="chip" id="lvl">🌱 مستكشف</span>
+  <span class="tm" id="tm">10:00</span>
+  <button id="tgo">▶ ابدأ التركيز</button><button id="trs" aria-label="إعادة المؤقت">↺</button>
+  <button id="fa" aria-label="تصغير الخط">A-</button><button id="fb" aria-label="تكبير الخط">A+</button>
+  <div id="tmsg" aria-live="polite"></div>
+</div>
+<nav class="t6" role="tablist" aria-label="أقسام المنصة">
+  <button class="b1" role="tab" data-t="home" aria-selected="true"><span>🏠</span>الرئيسية</button>
+  <button class="b2" role="tab" data-t="lessons" aria-selected="false"><span>📚</span>الدروس</button>
+  <button class="b7" role="tab" data-t="vids" aria-selected="false"><span>🎬</span>الفيديوهات</button>
+  <button class="b3" role="tab" data-t="acts" aria-selected="false"><span>🎮</span>الأنشطة</button>
+  <button class="b4" role="tab" data-t="quiz" aria-selected="false"><span>📝</span>الاختبارات</button>
+  <button class="b6" role="tab" data-t="hw" aria-selected="false"><span>✏️</span>الواجبات</button>
+  <button class="b5" role="tab" data-t="ach" aria-selected="false"><span>🏅</span>إنجازاتي</button>
+  
+</nav>
+
+<div id="fileWarn" class="tip r" hidden>⚠️ أنت تفتح الملف مباشرة من الجهاز. إن لم تظهر الملفات المرفقة (PDF والفيديوهات)، فكّي ضغط الحزمة أولًا (Extract All) ثم افتحي index.html من الفولدر، أو افتحيها من Moodle.</div>
+<section id="home" class="on">
+  <div class="hero">
+    <div class="mas">🧪</div>
+    <h2 id="hello">أهلًا بك 👋</h2>
+    <div class="adhdcard"><b>🧠 منصة تعليمية مخصّصة لطلاب ADHD</b><br>اضطراب فرط الحركة وتشتت الانتباه – الصف الأول الإعدادي – مادة العلوم<br><small>صُمّمت بأجزاء قصيرة ومؤقت تركيز وتعزيز فوري وألوان هادئة لتناسب احتياجاتهم.</small></div>
+    <p>منصة تعليمية ممتعة لدراسة العلوم – الوحدة الثالثة. تتعلم دروسًا قصيرة، وتلعب أنشطة تفاعلية، وتختبر نفسك وتجمع النقاط والشارات 🏅</p>
+    <div><input id="nm" placeholder="اكتب اسمك هنا" maxlength="30"> <button class="btn" id="nmb">حفظ</button></div>
+    <button class="btn big" id="go">🚀 ابدأ التعلم</button>
+  </div>
+  <details><summary>🧠 معلومات ونصائح عن ADHD</summary>
+    <p><b>ما هو ADHD؟</b> اضطراب نمائي عصبي يؤثر على الانتباه والنشاط والاندفاع. ليس كسلًا ولا قلة ذكاء.</p>
+    <h3 class="sub" style="color:var(--k2)">🤝 كيف نتعامل مع الطالب؟</h3>
+    <div class="tip g"><ul><li>نادِه باسمه وكلّمه بهدوء قبل التعليمات.</li><li>تعليمات قصيرة: خطوة أو خطوتان في المرة.</li><li>مقعد بعيد عن المشتتات وقريب من المعلمة.</li><li>حركة منظمة (توزيع الأوراق، مسح السبورة).</li><li>مدح فوري ومحدد لما أحسن فيه.</li><li>جدول بصري ثابت وتنبيه قبل أي تغيير.</li><li>تعاون مع الأسرة والأخصائي.</li></ul></div>
+    <h3 class="sub" style="color:var(--k3)">🚫 تجنّب</h3>
+    <div class="tip r"><ul><li>وصفه بالكسول أو المشاغب، أو المقارنة بزملائه.</li><li>الصراخ أو العقاب على ما لا يتحكم فيه.</li><li>المهام الطويلة بدون فواصل راحة.</li></ul></div>
+    <h3 class="sub" style="color:var(--k4)">🌟 نصائح للطالب</h3>
+    <div class="tip p"><ul><li>ابدأ بأسهل مهمة لتأخذ دفعة نجاح.</li><li>استخدم المؤقت وخذ استراحة بعد كل جولة.</li><li>اطلب المساعدة بدون خجل، فهذه قوة.</li><li>تذكّر: عندك نقاط قوة كثيرة مثل الإبداع والطاقة والحماس.</li></ul></div>
+  </details>
+</section>
+
+<section id="lessons"><h2>📚 الدروس التعليمية</h2><div id="llist"></div><div id="lview" hidden=""></div></section>
+<section id="vids"><h2>🎬 الفيديوهات والعروض</h2><div id="vlist"></div></section>
+<section id="acts"><h2>🎮 الأنشطة التفاعلية</h2><div id="alist"></div></section>
+<section id="quiz"><h2>📝 الاختبارات والتقويم</h2><div id="qarea"></div></section>
+<section id="hw"><h2>✏️ الواجبات</h2><div class="prog" aria-hidden="true"><i id="hbar"></i></div><div id="hmsg" class="msg" aria-live="polite"></div><div id="hlist"></div></section>
+<section id="ach"><h2>🏅 إنجازاتي</h2><div id="aarea"></div></section>
+
+
+<div id="teach" class="teach" hidden="">
+  <b>👩‍🏫 لوحة المعلمة: إضافة محتوى جديد</b>
+  <label>نوع المحتوى<select id="fkind">
+    <option value="lesson">📚 درس</option><option value="video">🎬 فيديو</option><option value="ppt">🖥️ عرض تقديمي (PowerPoint)</option><option value="hw">✏️ واجب</option><option value="free">🎮 نشاط</option><option value="mc">🔘 نشاط: اختيار من متعدد</option><option value="match">🔗 نشاط: توصيل</option>
+    <option value="drag">🖐️ نشاط: سحب وإفلات</option><option value="order">🔢 نشاط: ترتيب (صور/إيموجي/كلمات)</option><option value="xquiz">📝 اختبار (رابط أو ملف)</option><option value="quiz">📝 سؤال اختيار من متعدد لدرس</option></select></label>
+  <label id="lbL" hidden="">الدرس التابع له السؤال<select id="flesson"></select></label>
+  <label>العنوان / نص السؤال<input id="ftitle"></label>
+  <label id="lbB">نص الدرس (افصلي بين الأجزاء القصيرة بسطر فارغ)<textarea id="fbody" rows="5"></textarea></label>
+  <label id="lbX" hidden=""><span id="lbXt"></span><textarea id="flines" rows="4"></textarea></label>
+  <label id="lbO" hidden="">رقم الإجابة الصحيحة<input id="fok" type="number" min="1" value="1"></label>
+  <label id="lbM">المدة المتوقعة بالدقائق (اختياري)<input id="fmin" type="number" min="1" max="60"></label>
+  
+  <p class="note" style="color:#4a4020">💡 العرض التقديمي: حوّليه من PowerPoint إلى صور JPEG أو PDF أو فيديو MP4، ثم أرفقيه هنا.</p>
+  <label class="btn" style="display:block;text-align:center;cursor:pointer;position:relative">📁 اضغطي لإرفاق ملفات (فيديو، PDF، صور الشرائح) – عدة ملفات مسموحة<input type="file" id="ffile" multiple="" style="position:absolute;opacity:0;width:1px;height:1px;inset:0" onchange="this.parentNode.firstChild.textContent='✅ تم اختيار '+this.files.length+' ملف'"></label>
+  <label>روابط (يوتيوب، درايف، فيديو mp4...) – كل رابط في سطر ويبدأ بـ https://، وتقدري تضيفي أي عدد<textarea id="flink" rows="3" dir="ltr" placeholder="https://"></textarea></label>
+  <button class="btn" id="fbtn">➕ إضافة المحتوى</button>
+  <button class="btn" id="fexp" style="background:var(--k2)">📋 نسخ ما أضفته (للإرسال إلى Claude)</button>
+  <button class="btn" id="fzip" style="background:var(--k3)">⬇️ تنزيل حزمة Moodle (SCORM) بمحتواي</button>
+  <button class="btn" id="fhtml" style="background:var(--k4)">⬇️ تنزيل ملف HTML بمحتواي</button>
+  <div class="msg" id="fmsg"></div>
+  <h3 class="sub" style="color:#4a4020">📋 ما أضفتِه حتى الآن (بالترتيب)</h3><div id="tlist"></div>
+</div>
+<p class="note" id="note">ملف واحد يعمل بدون إنترنت تقريبًا. تقدمك محفوظ على هذا الجهاز.</p>
+<p style="text-align:center"><button class="sp" id="tm2">👩‍🏫 وضع المعلمة</button></p>
+<footer>مشروع تقنيات التعليم عن بعد – برنامج معلم الحاسب الآلي لذوي الاحتياجات الخاصة</footer>
+</div>
+
+<script>
+var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var $=function(s,r){return(r||document).querySelector(s)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var db=null,assets=null,uid=null,isT=false,items=[],P={name:'',lessons:[],acts:[],quiz:{},hw:[],seen:[],xq:[]},curL=null,partIx=0,qsel=null,qz=null,tried={};
+var KIND={free:'🎮 نشاط',mc:'🔘 اختيار من متعدد',match:'🔗 توصيل',drag:'🖐️ سحب وإفلات',order:'🔢 ترتيب'};
+function lessons(){return items.filter(function(i){return i.sec==='lesson'})}
+function msg(id,t){$(id).textContent=t}
+function flash(t){$('#tmsg').textContent=t;setTimeout(function(){if($('#tmsg').textContent===t)$('#tmsg').textContent=''},3500)}
+function speak(t){var ss=window.speechSynthesis;if(!ss)return;if(ss.speaking){ss.cancel();return}var u=new SpeechSynthesisUtterance(t);u.lang='ar';ss.speak(u)}
+function saveP(){try{localStorage.setItem('prog',JSON.stringify(P))}catch(e){}scormSave()}
+function best(){var s=0;for(var k in P.quiz)s+=P.quiz[k].score;return s}
+function pts(){return P.lessons.length*10+P.acts.length*10+(P.hw||[]).length*10+(P.seen||[]).length*5+(P.xq||[]).length*10+best()*5}
+function updTop(){var p=pts();$('#pts').textContent=p;$('#lvl').textContent=p<30?'🌱 مستكشف':p<80?'🌟 مجتهد':p<150?'🚀 نجم العلوم':'🏆 عالِم صغير'}
+function delBtn(id){var x=el('button','btn del','🗑 حذف');x.onclick=function(){if(confirm('حذف هذا العنصر؟')){var k=localItems.some(function(i){return i.id===id});if(k)localItems=localItems.filter(function(i){return i.id!==id});else delIds.push(id);saveL();load();render()}};return x}
+function linkNode(it){
+  if(it.fileId){var u='/_blob/'+it.fileId,t=it.fileType||'';
+    if(t.indexOf('image/')===0){var i=el('img','media');i.src=u;i.alt=it.title||'';return i}
+    if(t.indexOf('video/')===0){var v=el('video','media');v.src=u;v.controls=true;return v}
+    var a=el('a','f','📎 '+(it.fileName||'تحميل الملف'));a.href=u;a.target='_blank';a.rel='noopener';return a}
+  var ks=(it.links||(it.link?[it.link]:[])).filter(function(x){return x.indexOf('https://')===0});
+  if(ks.length){var w=el('div');ks.forEach(function(u,i){if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(u)){var v=el('video','media');v.src=u;v.controls=true;w.appendChild(v)}else{var l=el('a','f','🔗 '+(/youtu/i.test(u)?'شاهد الفيديو':'افتح الرابط')+(ks.length>1?' '+(i+1):''));l.href=u;l.target='_blank';l.rel='noopener noreferrer';l.style.marginInlineEnd='6px';w.appendChild(l)}});return w}
+  return null}
+var IDB=null,idbP=new Promise(function(res){try{var r=indexedDB.open('adhdmedia',1);r.onupgradeneeded=function(){r.result.createObjectStore('m')};r.onsuccess=function(){IDB=r.result;res(IDB)};r.onerror=function(){res(null)}}catch(e){res(null)}});
+function idbPut(id,b){return idbP.then(function(d){return new Promise(function(res){if(!d)return res(false);var t=d.transaction('m','readwrite');t.objectStore('m').put(b,id);t.oncomplete=function(){res(true)};t.onerror=function(){res(false)}})})}
+function idbGet(id){return idbP.then(function(d){return new Promise(function(res){if(!d)return res(null);var q=d.transaction('m').objectStore('m').get(id);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})})}
+function guessType(n){var e=(n.split('.').pop()||'').toLowerCase(),T={mp4:'video/mp4',webm:'video/webm',pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};return T[e]||'application/octet-stream'}
+function seen(id){P.seen=P.seen||[];if(P.seen.indexOf(id)<0){P.seen.push(id);flash('🌟 +5 نقاط! أحسنت المتابعة');saveP();updTop()}}
+function srcFor(m,node,attr){if(m.path)node[attr]=m.path;else idbGet(m.id).then(function(b){if(b)node[attr]=URL.createObjectURL(b)})}
+function mediaNode(it){var ms=it.media||[];if(!ms.length)return null;var w=el('div'),imgs=ms.filter(function(m){return m.type.indexOf('image/')===0});
+  if(imgs.length===1){var i1=el('img','media');srcFor(imgs[0],i1,'src');w.appendChild(i1);seen(it.id)}
+  else if(imgs.length>1){var ix=0,im=el('img','media'),nv=el('div','fnav'),pv=el('button','btn','▶ السابق'),nx=el('button','btn','التالي ◀'),ct=el('span','chip','');
+    var sh=function(){srcFor(imgs[ix],im,'src');ct.textContent='شريحة '+(ix+1)+' من '+imgs.length;pv.disabled=ix===0;nx.disabled=ix===imgs.length-1;if(ix===imgs.length-1)seen(it.id)};
+    pv.onclick=function(){ix--;sh()};nx.onclick=function(){ix++;sh()};w.appendChild(im);nv.appendChild(pv);nv.appendChild(ct);nv.appendChild(nx);w.appendChild(nv);sh()}
+  ms.forEach(function(m){if(m.type.indexOf('image/')===0)return;
+    if(m.type.indexOf('video/')===0){var v=el('video','media');v.controls=true;v.preload='metadata';v.onended=function(){seen(it.id)};srcFor(m,v,'src');w.appendChild(v)}
+    else if(m.type==='application/pdf'){var f=el('iframe','media');f.style.cssText='width:100%;height:70vh;border:2px solid var(--line)';f.title=m.name;srcFor(m,f,'src');w.appendChild(f);var a=el('a','f','📄 فتح العرض في نافذة جديدة');a.target='_blank';srcFor(m,a,'href');w.appendChild(a)}
+    else{var a2=el('a','f','📎 تحميل '+m.name);a2.download=m.name;srcFor(m,a2,'href');w.appendChild(a2);if(isT&&/\.(pptx?|docx?)$/i.test(m.name))w.appendChild(el('p','note','⚠️ ملفات Word وPowerPoint تتحمّل فقط. لعرضها داخل المنصة حوّليها إلى PDF ثم أرفقيها.'))}});
+  return w}
+function fileNode(it){var a=mediaNode(it),b=linkNode(it);if(a&&b){a.appendChild(b);return a}return a||b}
+function go(t){document.querySelectorAll('nav button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.t===t)});
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===t)});
+  if(t==='ach')renderAch();$('#'+t).scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.t)})});
+
+function renderHome(){$('#hello').textContent=P.name?'أهلًا يا '+P.name+' 👋':'أهلًا بك 👋';$('#nm').value=P.name||''}
+function renderLessons(){
+  var L=$('#llist'),V=$('#lview');L.textContent='';
+  if(curL){var it=items.find(function(i){return i.id===curL});if(it){L.hidden=true;V.hidden=false;viewLesson(it,V);return}curL=null}
+  L.hidden=false;V.hidden=true;var a=lessons();
+  if(!a.length)L.appendChild(el('div','empty','لا توجد دروس بعد'));
+  a.forEach(function(it,n){var d=el('div','item'),h=el('h3',null,(n+1)+'. '+(it.title||''));
+    if(it.min)h.appendChild(el('span','chip','⏱ '+it.min+' د'));
+    if(P.lessons.indexOf(it.id)>-1)h.appendChild(el('span','chip','✅ مكتمل'));
+    d.appendChild(h);var b=el('button','btn','▶ ابدأ الدرس');b.onclick=function(){curL=it.id;partIx=0;renderLessons();$('#lessons').scrollIntoView()};d.appendChild(b);
+    if(isT)d.appendChild(delBtn(it.id));L.appendChild(d)})}
+function viewLesson(it,V){
+  V.textContent='';var back=el('button','btn','◀ كل الدروس');back.onclick=function(){curL=null;renderLessons()};V.appendChild(back);
+  V.appendChild(el('h3',null,it.title||''));var m=fileNode(it);if(m)V.appendChild(m);
+  var parts=(it.body||'').split(/\n\s*\n/).filter(function(x){return x.trim()}),ix=Math.min(partIx,Math.max(parts.length-1,0));
+  if(parts.length){
+    var pr=el('div','prog');pr.appendChild(el('i'));pr.firstChild.style.width=((ix+1)/parts.length*100)+'%';V.appendChild(pr);
+    var st=el('div','stepbig',parts[ix].trim());V.appendChild(st);
+    var sp=el('button','sp','🔊 اقرأ لي');sp.onclick=function(){speak(parts[ix])};V.appendChild(sp);
+    var nv=el('div','fnav'),pv=el('button','btn','▶ السابق'),nx=el('button','btn','التالي ◀');
+    pv.disabled=ix===0;nx.disabled=ix===parts.length-1;
+    pv.onclick=function(){partIx=ix-1;renderLessons()};nx.onclick=function(){partIx=ix+1;renderLessons()};
+    nv.appendChild(pv);nv.appendChild(el('span','chip','جزء '+(ix+1)+' من '+parts.length));nv.appendChild(nx);V.appendChild(nv)}
+  if(ix>=parts.length-1){var done=P.lessons.indexOf(it.id)>-1;
+    var f=el('button','btn',done?'✅ أنهيت هذا الدرس':'✅ أنهيت الدرس');f.disabled=done;
+    f.onclick=function(){P.lessons.push(it.id);saveP();updTop();flash('🌟 +10 نقاط! أحسنت');renderLessons()};V.appendChild(f);
+    if(done){var q=el('button','btn','📝 اختبر نفسك الآن');q.style.marginInlineStart='8px';q.onclick=function(){qsel=it.id;qz=null;renderQuiz();go('quiz')};V.appendChild(q)}}}
+
+function fin(id){if(P.acts.indexOf(id)<0){P.acts.push(id);flash('🌟 +10 نقاط!');saveP();updTop()}}
+function mc(it,g,m,f){(it.opts||[]).forEach(function(o,i){var b=el('button','opt',o);b.onclick=function(){if(i===it.ok){b.classList.add('ok');m.textContent='🎉 أحسنت! إجابة صحيحة';f()}else{b.classList.add('no');m.textContent='🙂 حاول مرة أخرى، أنت قريب!'}};g.appendChild(b)})}
+function pairs(it,g,drag,m,f){
+  var ps=(it.lines||[]).map(function(s){var x=s.split('=');return[x[0].trim(),(x[1]||'').trim()]}).filter(function(p){return p[0]&&p[1]});
+  var wrap=el('div','two'),L=el('div','col'),R=el('div','col'),sel=null,n=0,rb={};
+  if(drag)g.appendChild(el('p','note','اسحب الكلمة من اليسار إلى مكانها (أو اضغط الاثنين معًا)'));
+  function hit(li,ri){var a=L.children[li],b=rb[ri];
+    if(li===ri){a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;n++;m.textContent='👍 صح!';if(n===ps.length){m.textContent='🎉 أحسنت! وصّلت الكل';f()}}
+    else m.textContent='🙂 جرّب مرة أخرى';
+    if(sel){sel.b.classList.remove('sel');sel=null}}
+  function pick(side,i,b){if(sel&&sel.side!==side){hit(side==='l'?i:sel.i,side==='r'?i:sel.i)}else{if(sel)sel.b.classList.remove('sel');sel={side:side,i:i,b:b};b.classList.add('sel')}}
+  ps.forEach(function(p,i){var b=el('button',null,p[0]);b.onclick=function(){pick('l',i,b)};
+    b.ondragover=function(e){e.preventDefault()};b.ondrop=function(e){e.preventDefault();var ri=+e.dataTransfer.getData('text');if(!b.disabled&&!isNaN(ri))hit(i,ri)};L.appendChild(b)});
+  shuf(ps.map(function(p,i){return i})).forEach(function(i){var b=el('button',null,ps[i][1]);rb[i]=b;b.onclick=function(){pick('r',i,b)};
+    if(drag){b.draggable=true;b.ondragstart=function(e){e.dataTransfer.setData('text',String(i))}}R.appendChild(b)});
+  wrap.appendChild(L);wrap.appendChild(R);g.appendChild(wrap)}
+function order(it,g,m,f){
+  var ls=it.lines||[],pickd=[],tray=el('div','tray'),pool=el('div','pool'),bs=[];
+  function paint(){tray.textContent='';if(!pickd.length)tray.textContent='اضغط العناصر بالترتيب الصحيح ⬇️';pickd.forEach(function(c){tray.appendChild(el('span','chip big',c.t))})}
+  shuf(ls.map(function(t,i){return{t:t,i:i}})).forEach(function(c){var b=el('button',null,c.t);bs.push(b);
+    b.onclick=function(){pickd.push(c);b.disabled=true;b.classList.add('used');paint();
+      if(pickd.length===ls.length){if(pickd.every(function(p,k){return p.i===k})){m.textContent='🎉 ترتيب صحيح!';f()}
+        else{m.textContent='🙂 الترتيب غير صحيح، جرّب من البداية';pickd=[];bs.forEach(function(x){x.disabled=false;x.classList.remove('used')});paint()}}};pool.appendChild(b)});
+  paint();g.appendChild(tray);g.appendChild(pool)}
+function free(it,g,m,f){if(it.body)g.appendChild(el('p',null,it.body));
+  var l=el('label','task'+(P.acts.indexOf(it.id)>-1?' done':'')),c=el('input');c.type='checkbox';c.checked=P.acts.indexOf(it.id)>-1;
+  c.onchange=function(){if(c.checked){f();m.textContent='🎉 أحسنت! أنجزت النشاط'}else{P.acts=P.acts.filter(function(x){return x!==it.id});saveP();updTop()}};
+  l.appendChild(c);l.appendChild(el('span',null,'أنجزت هذا النشاط'));g.appendChild(l)}
+function renderActs(){var B=$('#alist');B.textContent='';var a=items.filter(function(i){return i.sec==='act'});
+  if(!a.length)B.appendChild(el('div','empty','لا توجد أنشطة بعد'));
+  a.forEach(function(it){var d=el('div','item'),h=el('h3',null,(KIND[it.kind]||'')+' – '+(it.title||''));
+    if(P.acts.indexOf(it.id)>-1)h.appendChild(el('span','chip','✅ تم'));d.appendChild(h);
+    var fn=fileNode(it);if(fn)d.appendChild(fn);var g=el('div','game'),m=el('div','msg');m.setAttribute('aria-live','polite');
+    var f=function(){fin(it.id)};
+    if(it.kind==='mc')mc(it,g,m,f);else if(it.kind==='match')pairs(it,g,false,m,f);else if(it.kind==='drag')pairs(it,g,true,m,f);else if(it.kind==='order')order(it,g,m,f);else if(it.kind==='free')free(it,g,m,f);
+    d.appendChild(g);d.appendChild(m);if(isT)d.appendChild(delBtn(it.id));B.appendChild(d)})}
+
+function renderXQ(A){var a=items.filter(function(i){return i.sec==='xquiz'});P.xq=P.xq||[];
+  a.forEach(function(it){var d=el('div','item'),h=el('h3',null,'📝 '+(it.title||''));if(it.min)h.appendChild(el('span','chip','⏱ '+it.min+' د'));d.appendChild(h);
+    if(it.body)d.appendChild(el('p',null,it.body));var f=fileNode(it);if(f)d.appendChild(f);
+    var l=el('label','task'+(P.xq.indexOf(it.id)>-1?' done':'')),c=el('input');c.type='checkbox';c.checked=P.xq.indexOf(it.id)>-1;
+    c.onchange=function(){P.xq=P.xq.filter(function(x){return x!==it.id});if(c.checked){P.xq.push(it.id);flash('🌟 +10 نقاط! أحسنت')}saveP();updTop();renderQuiz()};
+    l.appendChild(c);l.appendChild(el('span',null,'أنجزت هذا الاختبار'));d.appendChild(l);if(isT)d.appendChild(delBtn(it.id));A.appendChild(d)})}
+function renderQuiz(){var A=$('#qarea');A.textContent='';if(qsel){runQuiz(A);return}renderXQ(A);
+  var ls=lessons();if(!ls.length&&!items.some(function(i){return i.sec==='xquiz'}))A.appendChild(el('div','empty','لا توجد اختبارات بعد'));
+  ls.forEach(function(it){var qs=items.filter(function(i){return i.sec==='quiz'&&i.lessonId===it.id});if(!qs.length)return;var d=el('div','item'),h=el('h3',null,it.title||'');
+    h.appendChild(el('span','chip',qs.length+' أسئلة'));var b=P.quiz[it.id];if(b)h.appendChild(el('span','chip','أفضل نتيجة '+b.score+'/'+b.total));d.appendChild(h);
+    var s=el('button','btn',b?'🔁 أعد الاختبار':'▶ ابدأ الاختبار');s.disabled=!qs.length;s.onclick=function(){qsel=it.id;qz=null;renderQuiz()};d.appendChild(s);A.appendChild(d)})}
+function runQuiz(A){
+  var it=items.find(function(i){return i.id===qsel});if(!it){qsel=null;qz=null;return renderQuiz()}
+  if(!qz)qz={qs:items.filter(function(i){return i.sec==='quiz'&&i.lessonId===qsel}),i:0,s:0,saved:false};
+  if(!qz.qs.length){qsel=null;qz=null;return renderQuiz()}
+  var back=el('button','btn','◀ كل الاختبارات');back.onclick=function(){qsel=null;qz=null;renderQuiz()};A.appendChild(back);
+  if(qz.i>=qz.qs.length){var n=qz.qs.length,pc=Math.round(qz.s/n*100),o=P.quiz[qsel];
+    if(!qz.saved){qz.saved=true;if(!o||qz.s>o.score){P.quiz[qsel]={score:qz.s,total:n};saveP();updTop()}}
+    var r=el('div','item');r.appendChild(el('h3',null,'🎯 نتيجتك: '+qz.s+' من '+n+' ('+pc+'%)'));
+    r.appendChild(el('p',null,pc>=80?'🌟 ممتاز! أداء رائع، استمر!':pc>=50?'👏 جيد! راجع الدرس لتتحسن أكثر.':'💪 لا بأس، راجع الدرس وحاول مرة أخرى، ستنجح!'));
+    var again=el('button','btn','🔁 حاول مرة أخرى');again.onclick=function(){qz=null;renderQuiz()};r.appendChild(again);A.appendChild(r);return}
+  var q=qz.qs[qz.i],d=el('div','item');d.appendChild(el('span','chip','سؤال '+(qz.i+1)+' من '+qz.qs.length));d.appendChild(el('h3',null,q.title||''));
+  var m=el('div','msg'),nx=el('button','btn',qz.i===qz.qs.length-1?'🏁 النتيجة':'التالي ◀');nx.hidden=true;nx.onclick=function(){qz.i++;renderQuiz()};m.setAttribute('aria-live','polite');
+  var bs=[];(q.opts||[]).forEach(function(o,i){var b=el('button','opt',o);bs.push(b);
+    b.onclick=function(){if(qz.ans)return;qz.ans=1;bs.forEach(function(x){x.disabled=true});
+      if(i===q.ok){b.classList.add('ok');qz.s++;m.textContent='🎉 إجابة صحيحة! أحسنت'}
+      else{b.classList.add('no');bs[q.ok]&&bs[q.ok].classList.add('ok');m.textContent='🙂 الإجابة الصحيحة هي: '+(q.opts[q.ok]||'')}
+      nx.hidden=false};d.appendChild(b)});
+  qz.ans=0;d.appendChild(m);d.appendChild(nx);if(isT)d.appendChild(delBtn(q.id));A.appendChild(d)}
+
+var BADGES=[['🌱','أول درس',function(){return P.lessons.length>=1}],['🎮','أول نشاط',function(){return P.acts.length>=1}],['📝','أول اختبار',function(){return Object.keys(P.quiz).length>=1||(P.xq||[]).length>=1}],['⭐','3 دروس',function(){return P.lessons.length>=3}],['💯','درجة كاملة',function(){return Object.keys(P.quiz).some(function(k){return P.quiz[k].score===P.quiz[k].total})}],['🏆','100 نقطة',function(){return pts()>=100}]];
+function renderAch(){var A=$('#aarea');A.textContent='';var ls=lessons(),as=items.filter(function(i){return i.sec==='act'}),st=el('div','stats');
+  [['⭐',pts(),'نقطة'],['📚',P.lessons.length+'/'+ls.length,'دروس مكتملة'],['🎮',P.acts.length+'/'+as.length,'أنشطة منجزة'],['✏️',(P.hw||[]).length+'/'+items.filter(function(i){return i.sec==='hw'}).length,'واجبات'],['🎬',(P.seen||[]).length,'فيديو وعرض شاهدتها'],['📝',Object.keys(P.quiz).length+(P.xq||[]).length,'اختبارات']].forEach(function(s){var c=el('div','stat');c.appendChild(el('b',null,s[0]+' '+s[1]));c.appendChild(el('span',null,s[2]));st.appendChild(c)});A.appendChild(st);
+  A.appendChild(el('h3','sub','📚 الدروس والدرجات'));
+  if(!ls.length)A.appendChild(el('div','empty','لا توجد دروس بعد'));
+  ls.forEach(function(it){var r=el('div','row');r.appendChild(el('span',null,(P.lessons.indexOf(it.id)>-1?'✅ ':'⬜ ')+(it.title||'')));var q=P.quiz[it.id];r.appendChild(el('b',null,q?q.score+'/'+q.total+' ('+Math.round(q.score/q.total*100)+'%)':'—'));A.appendChild(r)});
+  A.appendChild(el('h3','sub','🏅 شاراتي'));var bd=el('div','badges');
+  BADGES.forEach(function(b){var c=el('div','bd'+(b[2]()?'':' off'));c.appendChild(el('span',null,b[0]));c.appendChild(el('b',null,b[1]));bd.appendChild(c)});A.appendChild(bd);A.appendChild(sendBtn())}
+function renderVideos(){var B=$('#vlist'),a=items.filter(function(i){return i.sec==='video'});B.textContent='';if(!a.length)B.appendChild(el('div','empty','لا توجد فيديوهات أو عروض بعد'));
+  a.forEach(function(it){var d=el('div','item');d.appendChild(el('h3',null,(it.ppt?'🖥️ ':'🎬 ')+(it.title||'')));if(it.body)d.appendChild(el('p',null,it.body));var f=fileNode(it);if(f)d.appendChild(f);if(isT)d.appendChild(delBtn(it.id));B.appendChild(d)})}
+function renderHW(){var B=$('#hlist'),a=items.filter(function(i){return i.sec==='hw'});B.textContent='';P.hw=P.hw||[];
+  if(!a.length)B.appendChild(el('div','empty','لا توجد واجبات بعد'));
+  var n=a.filter(function(i){return P.hw.indexOf(i.id)>-1}).length;
+  $('#hbar').style.width=(a.length?n/a.length*100:0)+'%';$('#hmsg').textContent=a.length?(n===a.length?'🌟 رائع! أنجزت كل الواجبات':'أنجزت '+n+' من '+a.length+' واجبات، استمر!'):'';
+  a.forEach(function(it,k){var d=el('div','item'),h=el('h3',null,(k+1)+'. '+(it.title||''));if(it.min)h.appendChild(el('span','chip','⏱ '+it.min+' د'));d.appendChild(h);
+    if(it.body)d.appendChild(el('p',null,it.body));var f=fileNode(it);if(f)d.appendChild(f);
+    var l=el('label','task'+(P.hw.indexOf(it.id)>-1?' done':'')),c=el('input');c.type='checkbox';c.checked=P.hw.indexOf(it.id)>-1;
+    c.onchange=function(){P.hw=P.hw.filter(function(x){return x!==it.id});if(c.checked){P.hw.push(it.id);flash('🌟 +10 نقاط! أحسنت')}saveP();updTop();renderHW()};
+    l.appendChild(c);l.appendChild(el('span',null,'أنجزت هذا الواجب'));d.appendChild(l);if(isT)d.appendChild(delBtn(it.id));B.appendChild(d)})}
+function render(){renderHome();renderLessons();renderActs();renderQuiz();renderHW();renderVideos();renderAch();updTop();renderTList();
+  var sl=$('#flesson'),v=sl.value;sl.textContent='';lessons().forEach(function(l){var o=el('option',null,l.title||'');o.value=l.id;sl.appendChild(o)});if(v)sl.value=v}
+
+function onKind(){var k=$('#fkind').value;
+  $('#lbL').hidden=k!=='quiz';var tx=k==='lesson'||k==='video'||k==='ppt'||k==='hw'||k==='free'||k==='xquiz';var TT={lesson:'عنوان الدرس',video:'عنوان الفيديو',ppt:'عنوان العرض',hw:'عنوان الواجب',xquiz:'عنوان الاختبار',free:'عنوان النشاط',quiz:'نص السؤال'};$('#ftitle').parentNode.firstChild.textContent=TT[k]||'عنوان النشاط';$('#lbB').hidden=!tx;$('#lbM').hidden=!(k==='lesson'||k==='hw'||k==='free'||k==='xquiz');$('#lbB').firstChild.textContent=k==='lesson'?'نص الدرس (افصلي بين الأجزاء القصيرة بسطر فارغ)':k==='hw'?'نص الواجب (اكتبي المطلوب بوضوح)':k==='free'?'وصف النشاط (اكتبي المطلوب من الطالب)':k==='xquiz'?'تعليمات الاختبار (اختياري)':k==='ppt'?'وصف العرض (اختياري)':'وصف الفيديو (اختياري)';
+  $('#lbX').hidden=tx;$('#lbO').hidden=!(k==='mc'||k==='quiz');
+  $('#lbXt').textContent=k==='match'||k==='drag'?'الأزواج: كلمة = مقابلها (سطر لكل زوج)':k==='order'?'العناصر بالترتيب الصحيح، سطر لكل عنصر (ممكن إيموجي 🌱🌿🌳)':'الاختيارات (كل اختيار في سطر)'}
+$('#fkind').addEventListener('change',onKind);onKind();
+$('#fbtn').addEventListener('click',async function(){
+  var k=$('#fkind').value,title=$('#ftitle').value.trim();if(!title)return msg('#fmsg','اكتبي العنوان أو نص السؤال');
+  var o={id:'l'+Date.now(),sec:k==='ppt'?'video':(k==='lesson'||k==='quiz'||k==='video'||k==='hw'||k==='xquiz')?k:'act',title:title,ts:Date.now()};
+  if(o.sec==='act')o.kind=k;if(k==='ppt')o.ppt=1;
+  if(k==='lesson'||k==='video'||k==='ppt'||k==='hw'||k==='free'||k==='xquiz'){o.body=$('#fbody').value.trim();if(+$('#fmin').value&&k!=='video')o.min=+$('#fmin').value}
+  else{o.lines=$('#flines').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+    if(k==='mc'||k==='quiz'){o.opts=o.lines;delete o.lines;if(o.opts.length<2)return msg('#fmsg','اكتبي اختيارين على الأقل');o.ok=Math.max(0,(+$('#fok').value||1)-1);if(o.ok>=o.opts.length)return msg('#fmsg','رقم الإجابة الصحيحة غير موجود')}
+    else if(o.lines.length<2)return msg('#fmsg','اكتبي عنصرين على الأقل');
+    if(k==='quiz'){o.lessonId=$('#flesson').value;if(!o.lessonId)return msg('#fmsg','أضيفي درسًا أولًا')}}
+  var lks=$('#flink').value.split(/\s+/).filter(Boolean);if(lks.some(function(x){return x.indexOf('https://')!==0}))return msg('#fmsg','كل رابط لازم يبدأ بـ https://');if((k==='video'||k==='ppt'||k==='xquiz')&&!lks.length&&!($('#ffile').files||[]).length)return msg('#fmsg','أرفقي ملفًا أو ضعي رابطًا');if(lks.length)o.links=lks;
+  var fl=$('#ffile').files;
+  if(fl&&fl.length){if(!(await idbP))return msg('#fmsg','هذا المتصفح لا يدعم حفظ الملفات');msg('#fmsg','⏳ جاري حفظ الملفات...');o.media=[];
+    for(var q=0;q<fl.length;q++){var f=fl[q],id='m'+Date.now()+q;await idbPut(id,f);o.media.push({id:id,name:f.name,type:f.type||guessType(f.name)})}}
+  localItems.push(o);saveL();load();render();['#ftitle','#fbody','#flines','#flink'].forEach(function(x){$(x).value=''});
+  $('#ffile').value='';$('#ffile').parentNode.firstChild.textContent='📁 اضغطي لإرفاق ملفات (فيديو، PDF، صور الشرائح) – عدة ملفات مسموحة';msg('#fmsg','✅ تمت الإضافة على هذا الجهاز');});
+$('#fexp').addEventListener('click',function(){var t=JSON.stringify(localItems);try{navigator.clipboard.writeText(t);msg('#fmsg','✅ تم نسخ المحتوى، الصقيه في رسالة لـ Claude')}catch(e){prompt('انسخي المحتوى:',t)}});
+$('#nmb').addEventListener('click',function(){P.name=$('#nm').value.trim();saveP();try{localStorage.setItem('nm',P.name)}catch(e){}renderHome();flash('👋 أهلًا '+P.name)});
+$('#go').addEventListener('click',function(){go('lessons')});
+
+var TEACHER_PIN='02m1fdea169oo0',VIDEO_SRC='',TEACHER_PHONE='';var INTRO=null;var introLocal=null;
+var DATA=[{"id": "l1796491606931", "sec": "lesson", "title": "الدرس الاول الخلايا والحياة", "ts": 1796491606931, "body": "", "media": [{"name": "slide-01.jpg", "type": "image/jpeg", "path": "media/L1-01.jpg"}, {"name": "slide-02.jpg", "type": "image/jpeg", "path": "media/L1-02.jpg"}, {"name": "slide-03.jpg", "type": "image/jpeg", "path": "media/L1-03.jpg"}, {"name": "slide-04.jpg", "type": "image/jpeg", "path": "media/L1-04.jpg"}, {"name": "slide-05.jpg", "type": "image/jpeg", "path": "media/L1-05.jpg"}, {"name": "slide-06.jpg", "type": "image/jpeg", "path": "media/L1-06.jpg"}, {"name": "slide-07.jpg", "type": "image/jpeg", "path": "media/L1-07.jpg"}, {"name": "slide-08.jpg", "type": "image/jpeg", "path": "media/L1-08.jpg"}, {"name": "slide-09.jpg", "type": "image/jpeg", "path": "media/L1-09.jpg"}, {"name": "slide-10.jpg", "type": "image/jpeg", "path": "media/L1-10.jpg"}, {"name": "slide-11.jpg", "type": "image/jpeg", "path": "media/L1-11.jpg"}, {"name": "slide-12.jpg", "type": "image/jpeg", "path": "media/L1-12.jpg"}, {"name": "slide-13.jpg", "type": "image/jpeg", "path": "media/L1-13.jpg"}, {"name": "slide-14.jpg", "type": "image/jpeg", "path": "media/L1-14.jpg"}, {"name": "slide-15.jpg", "type": "image/jpeg", "path": "media/L1-15.jpg"}, {"name": "slide-16.jpg", "type": "image/jpeg", "path": "media/L1-16.jpg"}, {"name": "الدرس الاول.pdf", "type": "application/octet-stream", "path": "media/m17964916069310-___________.pdf"}]}, {"id": "l1796491765774", "sec": "lesson", "title": "الدرس الثاني الصفات العامة للكائنات الحية", "ts": 1796491765774, "body": "", "media": [{"name": "slide-01.jpg", "type": "image/jpeg", "path": "media/L2-01.jpg"}, {"name": "slide-02.jpg", "type": "image/jpeg", "path": "media/L2-02.jpg"}, {"name": "slide-03.jpg", "type": "image/jpeg", "path": "media/L2-03.jpg"}, {"name": "slide-04.jpg", "type": "image/jpeg", "path": "media/L2-04.jpg"}, {"name": "slide-05.jpg", "type": "image/jpeg", "path": "media/L2-05.jpg"}, {"name": "slide-06.jpg", "type": "image/jpeg", "path": "media/L2-06.jpg"}, {"name": "slide-07.jpg", "type": "image/jpeg", "path": "media/L2-07.jpg"}, {"name": "slide-08.jpg", "type": "image/jpeg", "path": "media/L2-08.jpg"}, {"name": "slide-09.jpg", "type": "image/jpeg", "path": "media/L2-09.jpg"}, {"name": "slide-10.jpg", "type": "image/jpeg", "path": "media/L2-10.jpg"}, {"name": "slide-11.jpg", "type": "image/jpeg", "path": "media/L2-11.jpg"}, {"name": "slide-12.jpg", "type": "image/jpeg", "path": "media/L2-12.jpg"}, {"name": "slide-13.jpg", "type": "image/jpeg", "path": "media/L2-13.jpg"}, {"name": "slide-14.jpg", "type": "image/jpeg", "path": "media/L2-14.jpg"}, {"name": "slide-15.jpg", "type": "image/jpeg", "path": "media/L2-15.jpg"}, {"name": "slide-16.jpg", "type": "image/jpeg", "path": "media/L2-16.jpg"}, {"name": "slide-17.jpg", "type": "image/jpeg", "path": "media/L2-17.jpg"}, {"name": "slide-18.jpg", "type": "image/jpeg", "path": "media/L2-18.jpg"}, {"name": "slide-19.jpg", "type": "image/jpeg", "path": "media/L2-19.jpg"}, {"name": "slide-20.jpg", "type": "image/jpeg", "path": "media/L2-20.jpg"}, {"name": "slide-21.jpg", "type": "image/jpeg", "path": "media/L2-21.jpg"}, {"name": "slide-22.jpg", "type": "image/jpeg", "path": "media/L2-22.jpg"}, {"name": "الدرس التاني.pdf", "type": "application/octet-stream", "path": "media/m17964917657740-____________.pdf"}]}, {"id": "l1796491897881", "sec": "lesson", "title": "الدرس الثالث الميكروبات", "ts": 1796491897881, "body": "", "media": [{"name": "slide-01.jpg", "type": "image/jpeg", "path": "media/L3-01.jpg"}, {"name": "slide-02.jpg", "type": "image/jpeg", "path": "media/L3-02.jpg"}, {"name": "slide-03.jpg", "type": "image/jpeg", "path": "media/L3-03.jpg"}, {"name": "slide-04.jpg", "type": "image/jpeg", "path": "media/L3-04.jpg"}, {"name": "slide-05.jpg", "type": "image/jpeg", "path": "media/L3-05.jpg"}, {"name": "slide-06.jpg", "type": "image/jpeg", "path": "media/L3-06.jpg"}, {"name": "slide-07.jpg", "type": "image/jpeg", "path": "media/L3-07.jpg"}, {"name": "slide-08.jpg", "type": "image/jpeg", "path": "media/L3-08.jpg"}, {"name": "slide-09.jpg", "type": "image/jpeg", "path": "media/L3-09.jpg"}, {"name": "slide-10.jpg", "type": "image/jpeg", "path": "media/L3-10.jpg"}, {"name": "slide-11.jpg", "type": "image/jpeg", "path": "media/L3-11.jpg"}, {"name": "slide-12.jpg", "type": "image/jpeg", "path": "media/L3-12.jpg"}, {"name": "slide-13.jpg", "type": "image/jpeg", "path": "media/L3-13.jpg"}, {"name": "slide-14.jpg", "type": "image/jpeg", "path": "media/L3-14.jpg"}, {"name": "slide-15.jpg", "type": "image/jpeg", "path": "media/L3-15.jpg"}, {"name": "slide-16.jpg", "type": "image/jpeg", "path": "media/L3-16.jpg"}, {"name": "slide-17.jpg", "type": "image/jpeg", "path": "media/L3-17.jpg"}, {"name": "slide-18.jpg", "type": "image/jpeg", "path": "media/L3-18.jpg"}, {"name": "slide-19.jpg", "type": "image/jpeg", "path": "media/L3-19.jpg"}, {"name": "الدرس التالت.pdf", "type": "application/octet-stream", "path": "media/m17964918978810-____________.pdf"}]}, {"id": "l1796495499662", "sec": "video", "title": "درس الخلايا والحياه", "ts": 1796495499662, "body": "", "media": [{"name": "فديو الدرس الاول.mp4", "type": "video/mp4", "path": "media/m17964954996630-________________.mp4"}]}, {"id": "l1796495590431", "sec": "video", "title": "الصفات العامة للكائنات الحية", "ts": 1796495590431, "body": "", "media": [{"name": "فديو الدرس التاني.mp4", "type": "video/mp4", "path": "media/m17964955904320-_________________.mp4"}]}, {"id": "l1796495680651", "sec": "video", "title": "الميكروبات", "ts": 1796495680651, "body": "", "media": [{"name": "فديو الدرس الثالث.mp4", "type": "video/mp4", "path": "media/m17964956806510-_________________.mp4"}]}, {"id": "l1796598211324", "sec": "act", "title": "الدرس الأول", "ts": 1796598211324, "kind": "free", "body": "في هذا النشاط، طابِق كل مصطلح بالتعريف المناسب له. ستظهر لك مصطلحات عن الخلايا ومكوّناتها، مثل أوليات النواة وحقيقيات النواة والأميبا والجسم المركزي والبلاستيدات الخضراء. اقرأ المصطلح والتعريف بهدوء، ثم اختر الزوج الصحيح. حاول إكمال المطابقات واحدة تلو الأخرى، وراجع إجاباتك في النهاية.", "links": ["https://wordwall.net/ar/resource/124707564?wwmethod=link&wwref=p7qgpk3nb9wthpndlm0h"]}, {"id": "l1796598355551", "sec": "act", "title": "الدرس الثاني", "ts": 1796598355551, "kind": "free", "body": "اقرأ كل تعريف، ثم ابحث عن المصطلح العلمي الذي يناسبه واضغط عليه. يتناول النشاط أجزاءً ووظائفها، مثل الثغور والخياشيم والكليتين والميتوكوندريا والخشب. ركّز على مطابقة عنصر واحد في كل مرة، وخذ وقتك في القراءة قبل الاختيار.", "links": ["https://wordwall.net/ar/resource/124708757?wwmethod=link&wwref=h5abbb2uaj44xt9llote"]}, {"id": "l1796598398911", "sec": "act", "title": "الدرس الثالث", "ts": 1796598398911, "kind": "free", "body": "أجب عن أسئلة قصيرة حول الميكروبات والبكتيريا، ودورها في جذور الفول والتربة وصناعة الزبادي. اقرأ السؤال والاختيارات، ثم اختر الإجابة التي تراها صحيحة قبل الانتقال للسؤال التالي. خذ كل سؤال خطوةً واحدة في كل مرة.", "links": ["https://wordwall.net/resource/125234428?wwmethod=link&wwref=7zy2lohqgqpoe3tzjr7v"]}, {"id": "l1796599342113", "sec": "xquiz", "title": "اختبار الدرس الاول", "ts": 1796599342113, "body": "اقرأ كل سؤال بهدوء، وركّز على المطلوب في كل مرة. رتّب مستويات جسم الكائن الحي من الأصغر إلى الأكبر، ثم أجب عن أسئلة الصح والخطأ والاختيار من متعدد، وأكمل العبارة الأخيرة بالكلمة المناسبة. راجع إجاباتك قبل الضغط على «التالي».", "links": ["https://docs.google.com/forms/d/e/1FAIpQLSfXGOI_K6Z4vsvqTJpF8-unYeKc-1z_9e7AGvBfsxIF1Ai05g/viewform?usp=publish-editor"]}, {"id": "l1796599427378", "sec": "xquiz", "title": "اختبار الدرس الثاني", "ts": 1796599427378, "body": "اقرأ كل سؤال بهدوء، ثم أجب عن أسئلة الاختيار من متعدد والصح أو الخطأ. أكمل الكلمة الناقصة في سؤال النباتات، واكتب في السؤال الأخير جملة بسيطة توضّح الفرق بين حركة الحيوان وحركة النبات. خذ كل سؤال على حدة، وراجع إجاباتك قبل الضغط على «التالي».", "links": ["https://docs.google.com/forms/d/e/1FAIpQLScvRPdOIAR99fSrUGA8SoBJd-MsgNz8spgrGYOa_Ly3TfPBnA/viewform?usp=publish-editor"]}, {"id": "l1796599510339", "sec": "xquiz", "title": "اختبار الدرس الثالث", "ts": 1796599510339, "body": "اقرأ كل سؤال بهدوء، ثم اختر الإجابة أو الكلمة المناسبة. أجب عن سؤال الصح أو الخطأ، ورتّب الكائنات من الأصغر إلى الأكبر، ثم اكتب إجابة قصيرة توضّح لماذا نستخدم المجهر لرؤية الميكروبات. ركّز على سؤال واحد في كل مرة، وراجع إجاباتك قبل الضغط على «التالي».", "links": ["https://docs.google.com/forms/d/e/1FAIpQLSflLFEAzY5dmA5cPFR9KCwXIz3KjzdsBduxH2sMOKNX8jSKTg/viewform?usp=publish-editor"]}, {"id": "l1796599899589", "sec": "hw", "title": "واجب الدرس الاول", "ts": 1796599899589, "body": "", "media": [{"name": "واجب درس اول.docx", "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "path": "media/m17965998995900-____________.docx"}]}, {"id": "l1796599921957", "sec": "hw", "title": "واجب الدرس الثاني", "ts": 1796599921957, "body": "", "media": [{"name": "واجب درس ثاني.docx", "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "path": "media/m17965999219570-_____________.docx"}]}, {"id": "l1796600094986", "sec": "hw", "title": "واجب الدرس الثالث", "ts": 1796600094986, "body": "", "media": [{"name": "واجب الدرس الثالث.docx", "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "path": "media/m17966000949860-_________________.docx"}]}];
+var localItems=[],delIds=[];
+function saveL(){try{localStorage.setItem('li',JSON.stringify(localItems));localStorage.setItem('del',JSON.stringify(delIds))}catch(e){}}
+function load(){items=DATA.filter(function(i){return delIds.indexOf(i.id)<0}).concat(localItems).sort(function(a,b){return a.ts-b.ts})}
+var API=null;
+function findAPI(w){var n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n<10){w=w.parent;n++}return w&&w.API?w.API:null}
+function scormInit(){try{API=findAPI(window)||(window.opener?findAPI(window.opener):null);if(!API)return;API.LMSInitialize('');
+  var sd=API.LMSGetValue('cmi.suspend_data');if(sd){var p=JSON.parse(sd);P.name=p.name||P.name;P.lessons=p.lessons||P.lessons;P.acts=p.acts||P.acts;P.quiz=p.quiz||P.quiz;P.hw=p.hw||P.hw||[];P.seen=p.seen||P.seen||[];P.xq=p.xq||P.xq||[]}
+  if(!P.name){var sn=API.LMSGetValue('cmi.core.student_name')||'',x=sn.split(',');P.name=(x[1]?x[1].trim():sn.trim())}
+  if(API.LMSGetValue('cmi.core.lesson_status')==='not attempted')API.LMSSetValue('cmi.core.lesson_status','incomplete');
+  window.addEventListener('pagehide',scormEnd);window.addEventListener('beforeunload',scormEnd)}catch(e){}}
+function scormSave(){if(!API)return;try{
+  var ls=lessons(),qs=ls.filter(function(l){return items.some(function(i){return i.sec==='quiz'&&i.lessonId===l.id})}),dn=qs.filter(function(l){return P.quiz[l.id]}),sc=0,tot=0;
+  for(var k in P.quiz){sc+=P.quiz[k].score;tot+=P.quiz[k].total}
+  API.LMSSetValue('cmi.suspend_data',JSON.stringify(P));
+  if(tot)API.LMSSetValue('cmi.core.score.raw',String(Math.round(sc/tot*100)));
+  API.LMSSetValue('cmi.core.score.min','0');API.LMSSetValue('cmi.core.score.max','100');
+  var all=ls.length&&P.lessons.length>=ls.length&&dn.length>=qs.length&&(P.xq||[]).length>=items.filter(function(i){return i.sec==='xquiz'}).length;
+  API.LMSSetValue('cmi.core.lesson_status',all?'completed':'incomplete');API.LMSCommit('')}catch(e){}}
+var t0=Date.now();
+function stime(){var q=Math.round((Date.now()-t0)/1000);function p(n){return(n<10?'0':'')+n}return p(Math.floor(q/3600))+':'+p(Math.floor(q%3600/60))+':'+p(q%60)}
+function scormEnd(){if(!API)return;try{API.LMSSetValue('cmi.core.session_time',stime());API.LMSSetValue('cmi.core.exit',API.LMSGetValue('cmi.core.lesson_status')==='completed'?'':'suspend');API.LMSCommit('');API.LMSFinish('');API=null}catch(e){}}
+function sendBtn(){var d=el('div');d.style.marginTop='14px';var b=el('button','btn','📤 أرسل نتيجتي للمعلمة');b.onclick=function(){
+  var ls=lessons(),t='نتيجة الطالب: '+(P.name||'بدون اسم')+'\n📚 الدروس: '+P.lessons.length+'/'+ls.length+'\n🎮 الأنشطة: '+P.acts.length+'\n✏️ الواجبات: '+(P.hw||[]).length+'/'+items.filter(function(i){return i.sec==='hw'}).length+'\n';
+  ls.forEach(function(l){var q=P.quiz[l.id];t+='• '+(l.title||'')+': '+(q?q.score+'/'+q.total:'لم يختبر')+'\n'});t+='⭐ النقاط: '+pts();
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}
+  else if(TEACHER_PHONE){window.open('https://wa.me/'+TEACHER_PHONE+'?text='+encodeURIComponent(t),'_blank')}
+  else{try{navigator.clipboard.writeText(t);alert('تم نسخ النتيجة، الصقها في رسالة للمعلمة')}catch(e){prompt('انسخ النتيجة:',t)}}};
+  d.appendChild(b);return d}
+function init(){
+  try{localItems=JSON.parse(localStorage.getItem('li')||'[]');delIds=JSON.parse(localStorage.getItem('del')||'[]');
+    var p=JSON.parse(localStorage.getItem('prog')||'null');if(p){P.name=p.name||'';P.lessons=p.lessons||[];P.acts=p.acts||[];P.quiz=p.quiz||{};P.hw=p.hw||[];P.seen=p.seen||[];P.xq=p.xq||[]}}catch(e){}
+  scormInit();load();
+  if(VIDEO_SRC){var b=$('#vbox');b.textContent='';var v=el('video','media');v.src=VIDEO_SRC;v.controls=true;v.preload='metadata';b.appendChild(v)}
+  
+  render();showIntro();if(location.protocol==='file:'&&items.some(function(i){return(i.media||[]).some(function(m){return m.path})}))$('#fileWarn').hidden=false}
+function manXml(files){var esc=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+  return ['<?xml version="1.0" encoding="UTF-8"?>','<manifest identifier="adhd-science-unit3" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">','<metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>','<organizations default="org1"><organization identifier="org1"><title>منصة عالم العلوم – الوحدة الثالثة (ADHD)</title><item identifier="item1" identifierref="res1"><title>منصة عالم العلوم – الوحدة الثالثة</title></item></organization></organizations>','<resources><resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/>'+files.map(function(f){return'<file href="'+esc(f.n)+'"/>'}).join('')+'</resource></resources>','</manifest>'].join('\n')}
+function crc32(b){var c,t=crc32.t;if(!t){t=crc32.t=[];for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var r=-1;for(var i=0;i<b.length;i++)r=(r>>>8)^t[(r^b[i])&255];return(r^-1)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cen=[],off=0,cs=0;
+  files.forEach(function(f){var nb=enc.encode(f.n),crc=crc32(f.d),h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nb.length,true);
+    parts.push(h.buffer,nb,f.d);
+    var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,f.d.length,true);c.setUint32(24,f.d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nb);cs+=46+nb.length;off+=30+nb.length+f.d.length});
+  var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'})}
+function buildHTML(its,intro){var j=JSON.stringify(its).replace(/</g,'\\u003c'),a=SRC.indexOf('var DATA='),b=SRC.indexOf(';\nvar localItems='),out=SRC.slice(0,a)+'var DATA='+j+SRC.slice(b);
+  return intro?out.replace('var INTRO=null;',function(){return 'var INTRO='+JSON.stringify(intro).replace(/</g,'\\u003c')+';'}):out}
+function showIntro(){var b=$('#vbox'),it=introLocal||INTRO;if(!it||!b)return;b.textContent='';
+  if(it.link){if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(it.link)){var v1=el('video','media');v1.src=it.link;v1.controls=true;v1.preload='metadata';b.appendChild(v1)}
+    else{var a=el('a','f','🎬 شاهد الفيديو التعريفي');a.href=it.link;a.target='_blank';a.rel='noopener noreferrer';b.appendChild(a)}return}
+  var v=el('video','media');v.controls=true;v.preload='metadata';if(it.path)v.src=it.path;else idbGet('intro').then(function(bl){if(bl)v.src=URL.createObjectURL(bl)});b.appendChild(v)}
+if($('#vbtn'))$('#vbtn').addEventListener('click',async function(){var f=$('#vfile').files[0],lk=($('#vlink').value||'').trim();
+  if(!f&&!lk)return msg('#vmsg','اختاري ملف الفيديو أو ضعي رابطًا');
+  if(lk&&lk.indexOf('https://')!==0)return msg('#vmsg','الرابط لازم يبدأ بـ https://');
+  if(f){if(!(await idbP))return msg('#vmsg','هذا المتصفح لا يدعم حفظ الملفات');msg('#vmsg','⏳ جاري الحفظ...');await idbPut('intro',f);introLocal={name:f.name,type:f.type||guessType(f.name)}}else introLocal={link:lk};
+  try{localStorage.setItem('intro',JSON.stringify(introLocal))}catch(e){}showIntro();msg('#vmsg','✅ تم حفظ الفيديو التعريفي')});
+async function packItems(){var files=[],out=[],miss=0;
+  for(var i=0;i<items.length;i++){var it=JSON.parse(JSON.stringify(items[i]));
+    if(it.media){for(var k=0;k<it.media.length;k++){var m=it.media[k];if(m.path){miss++;continue}var b=await idbGet(m.id);if(!b){miss++;continue}
+      var nm='media/'+m.id+'-'+m.name.replace(/[^A-Za-z0-9._-]/g,'_');files.push({n:nm,d:new Uint8Array(await b.arrayBuffer())});m.path=nm;delete m.id}}
+    out.push(it)}
+  return{items:out,files:files,miss:miss}}
+function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+$('#fhtml').addEventListener('click',function(){var has=false,its=items.map(function(i){var c=JSON.parse(JSON.stringify(i));if(c.media){has=true;delete c.media}return c});
+  dl(new Blob([buildHTML(its,introLocal&&introLocal.link?{link:introLocal.link}:null)],{type:'text/html'}),'adhd-science-platform.html');msg('#fmsg',has?'⚠️ تم التنزيل بدون الملفات المرفقة، استخدمي الحزمة (SCORM) لتشمل الفيديوهات والعروض':'✅ تم تنزيل الملف بمحتواك')});
+$('#fzip').addEventListener('click',async function(){msg('#fmsg','⏳ جاري تجهيز الحزمة، انتظري قليلًا...');
+  try{var pk=await packItems(),en=new TextEncoder(),intro=null;
+    if(introLocal){if(introLocal.link)intro={link:introLocal.link};else{var bl=await idbGet('intro');if(bl){var ext=((introLocal.name||'').split('.').pop()||'mp4').replace(/[^A-Za-z0-9]/g,'')||'mp4',pth='media/intro.'+ext;pk.files.push({n:pth,d:new Uint8Array(await bl.arrayBuffer())});intro={path:pth,type:introLocal.type}}}}
+    var fl=[{n:'imsmanifest.xml',d:en.encode(manXml(pk.files))},{n:'index.html',d:en.encode(buildHTML(pk.items,intro))}].concat(pk.files);
+    dl(zip(fl),'adhd-science-scorm.zip');msg('#fmsg','✅ تم تنزيل الحزمة ('+pk.files.length+' ملف مرفق)'+(pk.miss?' ⚠️ '+pk.miss+' ملف لم يُضمَّن لأنه ليس محفوظًا في هذا المتصفح':'')+'، ارفعيها على Moodle')}
+  catch(e){msg('#fmsg','❌ تعذر تجهيز الحزمة، جرّبي بملفات أصغر')}});
+function mv(it,dir){var g=localItems.filter(function(x){return x.sec===it.sec}).sort(function(a,b){return a.ts-b.ts}),i=g.indexOf(it),j=i+dir;if(j<0||j>=g.length)return;var t=g[i].ts;g[i].ts=g[j].ts;g[j].ts=t;saveL();load();render()}
+function ph(){var k=$('#fkind').value,n=items.filter(function(i){return i.sec===k}).length+1;$('#ftitle').placeholder=k==='lesson'?'مثال: الدرس '+n:k==='video'?'مثال: فيديو '+n:k==='hw'?'مثال: واجب '+n:''}
+function renderTList(){var B=$('#tlist');if(!B)return;B.textContent='';
+  [['lesson','📚 الدروس'],['video','🎬 الفيديوهات والعروض'],['hw','✏️ الواجبات'],['act','🎮 الأنشطة'],['xquiz','📝 الاختبارات (روابط/ملفات)'],['quiz','📝 أسئلة الاختيار من متعدد']].forEach(function(g){
+    var a=items.filter(function(i){return i.sec===g[0]});if(!a.length)return;B.appendChild(el('b',null,g[1]+' ('+a.length+')'));
+    a.forEach(function(it,k){var r=el('div','row'),c=el('span'),loc=localItems.indexOf(it)>-1;r.appendChild(el('span',null,(k+1)+'. '+(it.title||'')));
+      if(loc)[['⬆️',-1],['⬇️',1]].forEach(function(x){var b=el('button','sp',x[0]);b.onclick=function(){mv(it,x[1])};c.appendChild(b)});
+      if(loc&&it.sec==='video'){var cv=el('button','sp','📚 حوّل لدرس');cv.onclick=function(){it.sec='lesson';delete it.ppt;saveL();load();render()};c.appendChild(cv)}
+      var d=el('button','sp','🗑');d.onclick=function(){if(confirm('حذف هذا العنصر؟')){if(loc)localItems=localItems.filter(function(i){return i.id!==it.id});else delIds.push(it.id);saveL();load();render()}};
+      c.appendChild(d);r.appendChild(c);B.appendChild(r)})});
+  if(!B.firstChild)B.appendChild(el('div','empty','لم تضيفي شيئًا بعد'));ph()}
+$('#fkind').addEventListener('change',ph);$('#tm3').addEventListener('click',function(){$('#tm2').click()});
+$('#tm2').addEventListener('click',function(){var p=prompt('كلمة سر المعلمة:');if(p===TEACHER_PIN){isT=true;$('#teach').hidden=false;render();$('#teach').scrollIntoView()}else if(p!==null)alert('كلمة السر غير صحيحة')});
+var T=600,mode='f',run=null,fs=19;
+function show(){var m=Math.floor(T/60),r=T%60;$('#tm').textContent=(m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=523;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();setTimeout(function(){o.stop();c.close()},350)}catch(e){}}
+var brk=['تمطّى وحرّك ذراعيك 🙆','اشرب كوب ماء 💧','امشِ خطوات في الغرفة 🚶','خذ 5 أنفاس عميقة 🌬️'];
+$('#tgo').addEventListener('click',function(){
+  if(run){clearInterval(run);run=null;this.textContent='▶ كمّل';return}
+  this.textContent='⏸ إيقاف مؤقت';
+  run=setInterval(function(){T--;show();if(T<=0){clearInterval(run);run=null;beep();
+    if(mode==='f'){mode='b';T=180;$('#tmsg').textContent='🌈 استراحة 3 دقائق: '+brk[Math.floor(Math.random()*brk.length)]}
+    else{mode='f';T=600;$('#tmsg').textContent='💪 جاهز لجولة تركيز جديدة؟'}
+    show();$('#tgo').textContent='▶ ابدأ '+(mode==='f'?'التركيز':'الاستراحة')}},1000)});
+$('#trs').addEventListener('click',function(){clearInterval(run);run=null;mode='f';T=600;show();$('#tgo').textContent='▶ ابدأ التركيز';$('#tmsg').textContent=''});
+try{fs=+localStorage.getItem('fs')||19;P.name=localStorage.getItem('nm')||''}catch(e){}
+function applyF(){document.documentElement.style.setProperty('--fs',fs+'px')}
+$('#fa').addEventListener('click',function(){fs=Math.max(15,fs-2);applyF();try{localStorage.setItem('fs',fs)}catch(e){}});
+$('#fb').addEventListener('click',function(){fs=Math.min(27,fs+2);applyF();try{localStorage.setItem('fs',fs)}catch(e){}});
+var mots=['كل خطوة صغيرة تقرّبك من هدفك 🌱','أنت قادر! ابدأ بمهمة واحدة فقط 💪','اختلافك في التركيز لا يعني نقصًا في ذكائك 🧠','أخطاؤك فرصة للتعلم وليست مشكلة 🌈','نحن فخورون بمجهودك اليوم ⭐','التركيز مثل العضلة، يقوى بالتدريب كل يوم 🚀','الاستراحة القصيرة جزء من النجاح ☕','أنت مبدع وطاقتك قوة جميلة 🔥'];
+function newMot(){$('#mot').textContent=mots[Math.floor(Math.random()*mots.length)]}
+$('#motb').addEventListener('click',newMot);newMot();
+applyF();show();init();
+</script></body></html>
